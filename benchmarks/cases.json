@@ -1,0 +1,90 @@
+{
+  "version": "1.0.0",
+  "description": "Open benchmark suite for evaluating Academic 2-Column PDF text cleaning before Text-to-Speech (TTS) synthesis.",
+  "cases": [
+    {
+      "id": "arxiv_watermark_strip",
+      "category": "watermark",
+      "input": "arXiv:2405.01234v2 [cs.CL] 18 May 2024\nWe introduce an efficient on-device neural speech model.",
+      "must_contain": ["We introduce an efficient on-device neural speech model."],
+      "must_not_contain": ["arXiv:2405", "cs.CL"]
+    },
+    {
+      "id": "running_header_page_num",
+      "category": "header_footer",
+      "input": "Preprint. Under review.\nPage 4\nQuantized INT8 inference reduces peak memory under 350 MB on mobile CPUs.",
+      "must_contain": ["Quantized INT8 inference reduces peak memory under 350 MB on mobile CPUs."],
+      "must_not_contain": ["Preprint. Under review", "Page 4"]
+    },
+    {
+      "id": "numeric_bracket_citations",
+      "category": "citations",
+      "input": "Recent neural vocoders [1, 2, 12-15] synthesize crisp 44.1 kHz audio without cloud GPUs [24].",
+      "must_contain": ["Recent neural vocoders", "synthesize crisp 44.1 kHz audio without cloud GPUs."],
+      "must_not_contain": ["[1, 2, 12-15]", "[24]"]
+    },
+    {
+      "id": "author_year_citations",
+      "category": "citations",
+      "input": "Transformer architectures (Vaswani et al., 2017; Devlin et al., 2019) unlocked parallel sequence modeling.",
+      "must_contain": ["Transformer architectures", "unlocked parallel sequence modeling."],
+      "must_not_contain": ["Vaswani et al.", "Devlin et al."]
+    },
+    {
+      "id": "line_wrap_hyphen_repair",
+      "category": "hyphenation",
+      "input": "Geometric bounding-box cluster-\ning fixes scrambled multi-col-\numn reading order.",
+      "must_contain": ["clustering", "multi-column"],
+      "must_not_contain": ["cluster- ing", "multi-col- umn"]
+    },
+    {
+      "id": "references_section_cutoff",
+      "category": "references",
+      "input": "In conclusion, local processing preserves user privacy.\n\nReferences\n[1] A. Vaswani et al., Attention Is All You Need, NeurIPS 2017.\n[2] J. Devlin et al., BERT, NAACL 2019.",
+      "must_contain": ["In conclusion, local processing preserves user privacy."],
+      "must_not_contain": ["Attention Is All You Need", "NAACL 2019"]
+    },
+    {
+      "id": "ieee_copyright_footer",
+      "category": "header_footer",
+      "input": "979-8-3503-1234-5/24/$31.00 ©2024 IEEE\nOur latency benchmark runs in real time across 31 languages.",
+      "must_contain": ["Our latency benchmark runs in real time across 31 languages."],
+      "must_not_contain": ["979-8-3503", "IEEE"]
+    },
+    {
+      "id": "dense_numeric_table_skip",
+      "category": "tables",
+      "input": "Table 1: Benchmark results across devices.\nModel | RTF | RAM | MOS\nM1 | 0.14 | 180 | 4.62\nM2 | 0.21 | 240 | 4.58\nThese results confirm smooth background playback.",
+      "must_contain": ["These results confirm smooth background playback."],
+      "must_not_contain": ["0.14 | 180", "0.21 | 240"]
+    },
+    {
+      "id": "doi_url_cleanup",
+      "category": "urls",
+      "input": "Full evaluation details are available online (https://doi.org/10.1000/xyz123) for reproduction.",
+      "must_contain": ["Full evaluation details are available online", "for reproduction."],
+      "must_not_contain": ["https://doi.org"]
+    },
+    {
+      "id": "pubmed_figure_caption_skip",
+      "category": "captions",
+      "input": "Fig. 3. Kaplan-Meier survival curve across treatment cohorts (p < 0.001).\nPatients in the active group demonstrated faster recovery.",
+      "must_contain": ["Patients in the active group demonstrated faster recovery."],
+      "must_not_contain": ["Fig. 3."]
+    },
+    {
+      "id": "curly_apostrophe_normalization",
+      "category": "normalization",
+      "input": "Dr. Smith’s paper compares Apple’s Neural Engine against cloud APIs.",
+      "must_contain": ["Dr. Smith's paper compares Apple's Neural Engine against cloud APIs."],
+      "must_not_contain": ["’"]
+    },
+    {
+      "id": "whitespace_collapse",
+      "category": "normalization",
+      "input": "Clean   audio   narration   requires    proper spacing .",
+      "must_contain": ["Clean audio narration requires proper spacing."],
+      "must_not_contain": ["   ", " ."]
+    }
+  ]
+}
